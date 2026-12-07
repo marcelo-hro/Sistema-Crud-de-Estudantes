@@ -8,15 +8,15 @@
 <body>
 <div class="container mt-5 p-4 bg-light text-center shadow-sm" style="max-width: 500px; border-radius: 10px; border: 1px solid #ccc;">
     <h1 class="bg-danger text-white p-2 rounded">Deletar Turma</h1>
-    
+    {% if erro %}<div class="alert alert-danger">{{ erro }}</div>{% endif %}
     <p class="mt-4" style="font-size: 1.2rem;">
-        Tem certeza que deseja apagar a turma <strong>{{ registro.codigo }}</strong> (ID: {{ registro.id }})?
+        Tem certeza que deseja apagar a turma <strong>{{ turma.codigo }}</strong> (ID: {{ turma.id }})?
     </p>
-    
+
     <form method="post" class="mt-4">
         {% csrf_token %}
         <button type="submit" class="btn btn-danger">Sim, apagar definitivamente</button>
-        <a href="/listar/turma" class="btn btn-secondary">Cancelar</a>
+        <a href="{% url 'turma_listar' %}" class="btn btn-secondary">Cancelar</a>
     </form>
 </div>
 </body>

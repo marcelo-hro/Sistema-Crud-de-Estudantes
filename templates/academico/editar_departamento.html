@@ -9,13 +9,13 @@
 <div class="container mt-5 bg-light p-4 shadow-sm" style="max-width: 600px; border-radius: 10px; border: 1px solid #ccc;">
     <h1 class="text-center bg-success text-white p-2 rounded mb-4">Editar Departamento</h1>
     
-    <form method="POST">
+    <form method="POST" enctype="multipart/form-data">
         {% csrf_token %}
         {{ form.as_p }}
         
         <div class="text-center mt-4">
             <button type="submit" class="btn btn-success">Salvar Alterações</button>
-            <a href="/listar/departamento/" class="btn btn-secondary">Cancelar</a>
+            <a href="{% url 'departamento_listar' %}" class="btn btn-secondary">Cancelar</a>
         </div>
     </form>
 </div>

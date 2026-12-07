@@ -15,7 +15,7 @@ class Professor(models.Model):
 
 class Departamento(models.Model):
     nome = models.CharField(max_length=150)
-    codigo = models.IntegerField(max_length=10)
+    codigo = models.IntegerField()
     imagem = models.ImageField(upload_to= "fotos/departamento")
 
     def __str__(self):
@@ -23,11 +23,11 @@ class Departamento(models.Model):
         
     
 class Curso(models.Model):
-    codigo = models.IntegerField(max_length=2, primary_key=True)
+    codigo = models.IntegerField(primary_key=True)
     nome = models.CharField(max_length=100)
     foto = models.ImageField(upload_to='fotos/cursos')
     duracao = models.DecimalField(max_digits=3, decimal_places=2)
-    data_inicio = models.DateField(blank=True, )
+    data_inicio = models.DateField(blank=True, null=True)
     cargaHoraria = models.IntegerField()
     departamento = models.ForeignKey(Departamento, on_delete=models.PROTECT, null= True, blank=True)
 
@@ -36,15 +36,15 @@ class Curso(models.Model):
 
 class Turma(models.Model):
     codigo = models.CharField(max_length=15)
-    anoIngresso = models.IntegerField(max_length=4)
-    periodo = models.IntegerField(max_length=1)
+    anoIngresso = models.IntegerField()
+    periodo = models.IntegerField()
     curso = models.ForeignKey(Curso, on_delete=models.PROTECT)
 
     def __str__(self):
         return self.codigo
     
 class Disciplina(models.Model):
-    codigo = models.IntegerField(max_length=3)
+    codigo = models.IntegerField()
     nome = models.CharField(max_length=150)
     cargaHoraria = models.IntegerField()
     turno = models.CharField(max_length=10)

@@ -8,20 +8,29 @@
 <body>
 <div class="container mt-5 bg-light p-4 shadow-sm" style="max-width: 600px; border-radius: 10px; border: 1px solid #ccc;">
     <h1 class="text-center bg-info text-white p-2 rounded mb-4">Detalhes da Disciplina</h1>
-    
+
     <ul class="list-group">
         <li class="list-group-item"><strong>ID no Banco:</strong> {{ disciplina.id }}</li>
+        <li class="list-group-item"><strong>Código:</strong> {{ disciplina.codigo }}</li>
         <li class="list-group-item"><strong>Nome da Disciplina:</strong> {{ disciplina.nome }}</li>
         <li class="list-group-item"><strong>Professor:</strong> {{ disciplina.professor }}</li>
-        <li class="list-group-item"><strong>Curso:</strong> {{ disciplina.curso }}</li>
         <li class="list-group-item"><strong>Turma:</strong> {{ disciplina.turma }}</li>
-        <li class="list-group-item"><strong>Departamento:</strong> {{ disciplina.departamento }}</li>
+        <li class="list-group-item"><strong>Curso:</strong> {{ disciplina.turma.curso }}</li>
+        <li class="list-group-item"><strong>Turno:</strong> {{ disciplina.turno }}</li>
         <li class="list-group-item"><strong>Carga Horária:</strong> {{ disciplina.cargaHoraria }} horas</li>
+        <li class="list-group-item">
+            <strong>Estudantes:</strong>
+            {% for estudante in disciplina.estudante.all %}
+                {{ estudante.nome }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                Nenhum estudante vinculado
+            {% endfor %}
+        </li>
     </ul>
 
     <div class="text-center mt-4">
-        <a href="/editar/disciplina/{{ disciplina.id }}/" class="btn btn-success">Editar Disciplina</a>
-        <a href="/listar/disciplina/" class="btn btn-secondary">Voltar para a Lista</a>
+        <a href="{% url 'disciplina_editar' disciplina.id %}" class="btn btn-success">Editar Disciplina</a>
+        <a href="{% url 'disciplina_listar' %}" class="btn btn-secondary">Voltar para a Lista</a>
     </div>
 </div>
 </body>

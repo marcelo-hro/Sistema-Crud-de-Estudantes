@@ -18,7 +18,7 @@
                 <th>Foto</th>
                 <td>
                     {% if curso.foto %}
-                        <img src="/midia/{{ curso.foto }}" class="rounded d-block" height="100px" width="120px">
+                        <img src="{{ curso.foto.url }}" class="rounded d-block" height="100px" width="120px">
                     {% else %}
                         Sem foto
                     {% endif %}
@@ -47,7 +47,7 @@
         </table>
         
         <div class="text-center mt-3">
-            <a href="/listar/curso" class="btn btn-success"> Voltar </a>
+            <a href="{% url 'curso_listar' %}" class="btn btn-success"> Voltar </a>
         </div>
     </div>
 </div>

@@ -19,8 +19,11 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
+from academico.views import dashboard
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',include('academico.urls')),
-    path('estudantes/',include('estudantes.urls'))
-]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    path('', dashboard, name='dashboard'),
+    path('academico/', include('academico.urls')),
+    path('estudantes/', include('estudantes.urls')),
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

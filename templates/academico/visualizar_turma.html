@@ -8,7 +8,7 @@
 <body>
 <div class="container mt-5 bg-light p-4 shadow-sm" style="max-width: 600px; border-radius: 10px; border: 1px solid #ccc;">
     <h1 class="text-center bg-info text-white p-2 rounded mb-4">Detalhes da Turma</h1>
-    
+
     <ul class="list-group">
         <li class="list-group-item"><strong>ID no Banco:</strong> {{ turma.id }}</li>
         <li class="list-group-item"><strong>Código da Turma:</strong> {{ turma.codigo }}</li>
@@ -16,10 +16,10 @@
         <li class="list-group-item"><strong>Período:</strong> {{ turma.periodo }}</li>
         <li class="list-group-item"><strong>Curso Vinculado:</strong> {{ turma.curso }}</li>
     </ul>
-    
+
     <div class="text-center mt-4">
-        <a href="/editar/turma/{{ turma.id }}/" class="btn btn-success">Editar Turma</a>
-        <a href="/listar/turma" class="btn btn-secondary">Voltar para a Lista</a>
+        <a href="{% url 'turma_editar' turma.id %}" class="btn btn-success">Editar Turma</a>
+        <a href="{% url 'turma_listar' %}" class="btn btn-secondary">Voltar para a Lista</a>
     </div>
 </div>
 </body>

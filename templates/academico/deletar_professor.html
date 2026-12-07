@@ -8,11 +8,12 @@
 <body>
 <div class="container mt-5">
     <div class="col-sm-6 text-center badge-warning" style="margin-left: 250px; border: 1px; border-radius: 10px ; padding: 10px;">
-        <h1 class="bg-primary text-white">Deseja deletar este professor?</h1>
-        <form method="post" style="align-items:center;">
+        <h1 class="bg-primary text-white">Deseja deletar o professor {{ professor.nome }}?</h1>
+        {% if erro %}<div class="alert alert-danger">{{ erro }}</div>{% endif %}
+        <form method="post">
             {% csrf_token %}
             <button type="submit" class="btn btn-danger"> Confirmar </button>
-            <a href="/listar/professor/" class="btn btn-success"> Voltar </a>
+            <a href="{% url 'professor_listar' %}" class="btn btn-success"> Voltar </a>
         </form>
     </div>
 </div>

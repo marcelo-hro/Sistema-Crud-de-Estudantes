@@ -8,13 +8,14 @@
 <body>
 <div class="container mt-5 bg-light p-4 shadow-sm" style="max-width: 500px; border-radius: 10px; border: 1px solid #ccc;">
     <h2 class="text-center text-danger mb-4">Atenção!</h2>
+    {% if erro %}<div class="alert alert-danger">{{ erro }}</div>{% endif %}
     <p class="text-center">Tem certeza que deseja apagar a disciplina <strong>{{ disciplina.nome }}</strong>?</p>
     <p class="text-center text-muted">Esta ação não poderá ser desfeita.</p>
-    
-    <form method="POST" class="text-center mt-4">
+
+    <form method="post" class="text-center mt-4">
         {% csrf_token %}
         <button type="submit" class="btn btn-danger">Sim, apagar disciplina</button>
-        <a href="/listar/disciplina/" class="btn btn-secondary">Cancelar</a>
+        <a href="{% url 'disciplina_listar' %}" class="btn btn-secondary">Cancelar</a>
     </form>
 </div>
 </body>

@@ -117,7 +117,7 @@
                             <div class="text-end">
                                 <span class="badge bg-secondary mb-1">Matrícula: #{{ professor.matricula }}</span>
                                 <div>
-                                    <a href="{% url 'professor_atualizar' professor.pk %}" class="btn btn-sm btn-light text-warning" title="Editar">
+                                    <a href="{% url 'professor_editar' professor.pk %}" class="btn btn-sm btn-light text-warning" title="Editar">
                                         <i class="fa-solid fa-pen"></i>
                                     </a>
                                 </div>
@@ -150,7 +150,7 @@
                             <span class="badge bg-primary">{{ professor.num_disciplinas }} Disciplina(s)</span>
                         </div>
                         <div class="progress" style="height: 10px;">
-                            <div class="progress-bar bg-success" role="progressbar" style="width: '{% if total_disciplinas > 0 %}{% widthratio professor.num_disciplinas total_disciplinas 100 %}{% else %}0{% endif %}%;'"></div>
+                            <div class="progress-bar bg-success" role="progressbar" style="width: {% if total_disciplinas > 0 %}{% widthratio professor.num_disciplinas total_disciplinas 100 %}{% else %}0{% endif %}%;"></div>
                         </div>
                     </div>
                 {% empty %}

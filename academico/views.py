@@ -1,212 +1,228 @@
-from django.http import request
-from django.shortcuts import render,redirect
-from academico.models import Curso, Departamento, Professor, Turma, Disciplina
-from academico.forms import CursoForm, DepartamentoForm, ProfessorForm, TurmaForm, DisciplinaForm
+from django.db.models import Count
+from django.db.models.deletion import ProtectedError
+from django.shortcuts import get_object_or_404, redirect, render
 
-# Create your views here.
+from academico.forms import CursoForm, DepartamentoForm, DisciplinaForm, ProfessorForm, TurmaForm
+from academico.models import Curso, Departamento, Disciplina, Professor, Turma
+from estudantes.models import Estudante
+
+
+def _excluir(request, objeto, template, url_destino, contexto):
+    erro = None
+    if request.method == 'POST':
+        try:
+            objeto.delete()
+            return redirect(url_destino)
+        except ProtectedError:
+            erro = 'Não é possível excluir este registro porque ele está vinculado a outros registros.'
+    contexto['erro'] = erro
+    return render(request, template, contexto)
+
+
 def listarCurso(request):
-   curso = Curso.objects.all()
-   dicionario = { 'registros': curso }
+    curso = Curso.objects.all()
+    dicionario = {'registros': curso}
 
-   return render(request, 'academico/listagem_curso.html',context=dicionario)
+    return render(request, 'academico/listagem_curso.html', context=dicionario)
 
 
 def AdicionarCurso(request):
-    dicionario={}
     form = CursoForm(request.POST or None, request.FILES or None)
     if form.is_valid():
         form.save()
-        return redirect('listar/curso')
+        return redirect('curso_listar')
 
-    dicionario['form'] = form
-    return render(request, 'adicionar_curso.html',dicionario)
+    return render(request, 'academico/adicionar_curso.html', {'form': form})
 
-   
+
 def EditarCurso(request, id=None):
-    curso = Curso.objects.get(pk=id)
+    curso = get_object_or_404(Curso, pk=id)
     form = CursoForm(request.POST or None, request.FILES or None, instance=curso)
     if form.is_valid():
         form.save()
-        return redirect('/academico/listar/curso')
+        return redirect('curso_listar')
 
-    dicionario ={'form': form}
-    return render(request, 'editar_curso.html',dicionario)
+    return render(request, 'academico/editar_curso.html', {'form': form})
+
 
 def DeletarCurso(request, id=None):
-    curso = Curso.objects.get(pk=id)
-   # if request.method == 'POST':
-    curso.delete()
-    return redirect('/academico/listar/curso')
-       # return render(request, 'deletar_curso.html')
+    curso = get_object_or_404(Curso, pk=id)
+    return _excluir(
+        request, curso, 'academico/deletar_curso.html', 'curso_listar', {'curso': curso}
+    )
+
 
 def VisualizarCurso(request, id=None):
-     dicionario = {}
-     curso = Curso.objects.get(pk=id)
-     dicionario['curso'] = curso
-     return render(request, 'visualizar_curso.html', dicionario)
-       
+    curso = get_object_or_404(Curso, pk=id)
+    return render(request, 'academico/visualizar_curso.html', {'curso': curso})
+
 
 def listarProfessor(request):
-   professor = Professor.objects.all()
-   dicionario = { 'registros': professor }
+    professor = Professor.objects.all()
+    dicionario = {'registros': professor}
 
-   return render(request, 'academico/listagem_professor.html',context=dicionario)
+    return render(request, 'academico/listagem_professor.html', context=dicionario)
+
 
 def AdicionarProfessor(request):
-    dicionario={}
     form = ProfessorForm(request.POST or None, request.FILES or None)
     if form.is_valid():
         form.save()
-        return redirect('/academico/listar/professor')
+        return redirect('professor_listar')
 
-    dicionario['form'] = form
-    return render(request, 'adicionar_professor.html',dicionario)
+    return render(request, 'academico/adicionar_professor.html', {'form': form})
+
 
 def EditarProfessor(request, id=None):
-    professor = Professor.objects.get(pk=id)
+    professor = get_object_or_404(Professor, pk=id)
     form = ProfessorForm(request.POST or None, request.FILES or None, instance=professor)
     if form.is_valid():
         form.save()
-        return redirect('/academico/listar/professor')
+        return redirect('professor_listar')
 
-    dicionario ={'form': form}
-    return render(request, 'editar_professor.html',dicionario)
+    return render(request, 'academico/editar_professor.html', {'form': form})
+
 
 def DeletarProfessor(request, id=None):
-    professor = Professor.objects.get(pk=id)
-   # if request.method == 'POST':
-    professor.delete()
-    return redirect('/academico/listar/professor')
-       # return render(request, 'deletar_professor.html')
+    professor = get_object_or_404(Professor, pk=id)
+    return _excluir(
+        request, professor, 'academico/deletar_professor.html', 'professor_listar',
+        {'professor': professor}
+    )
 
 
 def VisualizarProfessor(request, id=None):
-     dicionario = {}
-     professor = Professor.objects.get(pk=id)
-     dicionario['professor'] = professor
-     return render(request, 'visualizar_professor.html', dicionario)
+    professor = get_object_or_404(Professor, pk=id)
+    return render(request, 'academico/visualizar_professor.html', {'professor': professor})
 
 
 def listarTurma(request):
-   turma = Turma.objects.all()
-   dicionario = { 'registros': turma }
+    turma = Turma.objects.all()
+    dicionario = {'registros': turma}
 
-   return render(request, 'academico/listagem_turma.html',context=dicionario)
+    return render(request, 'academico/listagem_turma.html', context=dicionario)
+
 
 def AdicionarTurma(request):
-    dicionario={}
     form = TurmaForm(request.POST or None, request.FILES or None)
     if form.is_valid():
         form.save()
-        return redirect('/academico/listar/turma')
+        return redirect('turma_listar')
 
-    dicionario['form'] = form
-    return render(request, 'adicionar_turma.html',dicionario)
+    return render(request, 'academico/adicionar_turma.html', {'form': form})
+
 
 def EditarTurma(request, id=None):
-    turma = Turma.objects.get(pk=id)
+    turma = get_object_or_404(Turma, pk=id)
     form = TurmaForm(request.POST or None, request.FILES or None, instance=turma)
     if form.is_valid():
         form.save()
-        return redirect('/academico/listar/turma')
+        return redirect('turma_listar')
 
-    dicionario ={'form': form}
-    return render(request, 'editar_turma.html',dicionario)
+    return render(request, 'academico/editar_turma.html', {'form': form})
+
 
 def DeletarTurma(request, id=None):
-    turma = Turma.objects.get(pk=id)
-   # if request.method == 'POST':
-    turma.delete()
-    return redirect('/academico/listar/turma')
-       # return render(request, 'deletar_turma.html')
+    turma = get_object_or_404(Turma, pk=id)
+    return _excluir(
+        request, turma, 'academico/deletar_turma.html', 'turma_listar', {'turma': turma}
+    )
+
 
 def VisualizarTurma(request, id=None):
-     dicionario = {}
-     turma = Turma.objects.get(pk=id)
-     dicionario['turma'] = turma
-     return render(request, 'visualizar_turma.html', dicionario)
+    turma = get_object_or_404(Turma, pk=id)
+    return render(request, 'academico/visualizar_turma.html', {'turma': turma})
 
 
 def listarDisciplina(request):
-   disciplina = Disciplina.objects.all()
-   dicionario = { 'registros': disciplina }
+    disciplina = Disciplina.objects.all()
+    dicionario = {'registros': disciplina}
 
-   return render(request, 'academico/listagem_disciplina.html',context=dicionario)
+    return render(request, 'academico/listagem_disciplina.html', context=dicionario)
+
 
 def adicionarDisciplina(request):
-    dicionario={}
     form = DisciplinaForm(request.POST or None, request.FILES or None)
     if form.is_valid():
         form.save()
-        return redirect('/academico/listar/disciplina')
+        return redirect('disciplina_listar')
 
-    dicionario['form'] = form
-    return render(request, 'adicionar_disciplina.html',dicionario)
+    return render(request, 'academico/adicionar_disciplina.html', {'form': form})
+
 
 def editarDisciplina(request, id=None):
-    disciplina = Disciplina.objects.get(pk=id)
+    disciplina = get_object_or_404(Disciplina, pk=id)
     form = DisciplinaForm(request.POST or None, request.FILES or None, instance=disciplina)
     if form.is_valid():
         form.save()
-        return redirect('/academico/listar/disciplina')
+        return redirect('disciplina_listar')
 
-    dicionario ={'form': form}
-    return render(request, 'editar_disciplina.html',dicionario)
+    return render(request, 'academico/editar_disciplina.html', {'form': form})
+
 
 def deletarDisciplina(request, id=None):
-    disciplina = Disciplina.objects.get(pk=id)
-   # if request.method == 'POST':
-    disciplina.delete()
-    return redirect('/academico/listar/disciplina')
-       # return render(request, 'deletar_disciplina.html')
+    disciplina = get_object_or_404(Disciplina, pk=id)
+    return _excluir(
+        request, disciplina, 'academico/deletar_disciplina.html', 'disciplina_listar',
+        {'disciplina': disciplina}
+    )
+
 
 def visualizarDisciplina(request, id=None):
-     dicionario = {}
-     disciplina = Disciplina.objects.get(pk=id)
-     dicionario['disciplina'] = disciplina
-     return render(request, 'visualizar_disciplina.html', dicionario)
+    disciplina = get_object_or_404(Disciplina, pk=id)
+    return render(request, 'academico/visualizar_disciplina.html', {'disciplina': disciplina})
+
 
 def listarDepartamento(request):
-   departamento = Departamento.objects.all()
-   dicionario = { 'registros': departamento }
+    departamento = Departamento.objects.all()
+    dicionario = {'registros': departamento}
 
-   return render(request, 'academico/listagem_departamento.html',context=dicionario)
+    return render(request, 'academico/listagem_departamento.html', context=dicionario)
+
 
 def adicionarDepartamento(request):
-    dicionario={}
     form = DepartamentoForm(request.POST or None, request.FILES or None)
     if form.is_valid():
         form.save()
-        return redirect('/academico/listar/departamento')
+        return redirect('departamento_listar')
 
-    dicionario['form'] = form
-    return render(request, 'adicionar_departamento.html',dicionario)
+    return render(request, 'academico/adicionar_departamento.html', {'form': form})
+
 
 def editarDepartamento(request, id=None):
-    departamento = Departamento.objects.get(codigo=id)
+    departamento = get_object_or_404(Departamento, pk=id)
     form = DepartamentoForm(request.POST or None, request.FILES or None, instance=departamento)
     if form.is_valid():
         form.save()
-        return redirect('/academico/listar/departamento')
+        return redirect('departamento_listar')
 
-    dicionario ={'form': form}
-    return render(request, 'editar_departamento.html',dicionario)
+    return render(request, 'academico/editar_departamento.html', {'form': form})
+
 
 def deletarDepartamento(request, id=None):
-    departamento = Departamento.objects.get(codigo=id)
-   # if request.method == 'POST':
-    departamento.delete()
-    return redirect('/academico/listar/departamento')
-       # return render(request, 'deletar_departamento.html')
+    departamento = get_object_or_404(Departamento, pk=id)
+    return _excluir(
+        request, departamento, 'academico/deletar_departamento.html', 'departamento_listar',
+        {'departamento': departamento}
+    )
+
 
 def visualizarDepartamento(request, id=None):
-     dicionario = {}
-     departamento = Departamento.objects.get(codigo=id)
-     dicionario['departamento'] = departamento
-     return render(request, 'visualizar_departamento.html', dicionario)      
+    departamento = get_object_or_404(Departamento, pk=id)
+    return render(
+        request, 'academico/visualizar_departamento.html', {'departamento': departamento}
+    )
+
 
 def dashboard(request):
-    return render (request,'dashboard.html')     
-       
-       
-
+    dicionario = {
+        'total_estudantes': Estudante.objects.count(),
+        'total_professores': Professor.objects.count(),
+        'total_cursos': Curso.objects.count(),
+        'total_disciplinas': Disciplina.objects.count(),
+        'ultimos_professores': Professor.objects.order_by('-id')[:5],
+        'professores_com_disciplinas': Professor.objects.annotate(
+            num_disciplinas=Count('disciplina')
+        ).order_by('-num_disciplinas', 'nome')[:5],
+    }
+    return render(request, 'dashboard.html', dicionario)

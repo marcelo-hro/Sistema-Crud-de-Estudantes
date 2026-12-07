@@ -4,8 +4,10 @@ from estudantes.models import Estudante
 class EstudanteForm(forms.ModelForm):
     class Meta:
         model = Estudante
-     #  fields = ['nome', 'foto', 'email', 'senha', 'telefone', 'data_nascimento']
         fields = '__all__'
+        widgets = {
+            'senha': forms.PasswordInput(render_value=True),
+        }
          
 
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <title>Listagem de Estudantes</title>
@@ -7,35 +7,32 @@
 </head>
 <body>
 <div class="container mt-5 bg-light" style="border:1px solid ; background-color:#1111; border-radius: 10px;">
-    <h1 class="m-4 text-center">Registros de Estudantes <a href="/adicionar/" class="btn btn-primary">Adicionar Estudante</a></h1>
+    <h1 class="m-4 text-center">Registros de Estudantes <a href="{% url 'estudante_criar' %}" class="btn btn-primary">Adicionar Estudante</a></h1>
     <table class="table table-bordered">
         <tr class="bg-info text-white text-center ">
-            <td> ID  </td>
+            <td> ID </td>
             <td> Nome </td>
-            <td> Foto  </td>
+            <td> Foto </td>
             <td> Email </td>
-            <td> Senha </td>
             <td> Telefone </td>
-            <td> Curso</td>
-            <td> Nascimento</td>
+            <td> Nascimento </td>
             <td> Ações </td>
         </tr>
         {% for reg in registros %}
         <tr class="text-center">
             <td>{{ forloop.counter }}</td>
             <td>{{ reg.nome }}</td>
-            <td><img src="/midia/{{ reg.foto }}"class="rounded-circle" height="70px" width="70px"></td>
-            <td>{{ reg.email}}</td>
-            <td>{{ reg.senha}}</td>
-            <td>{{ reg.telefone}}</td>
-            <td>{{ reg.curso}}</td>
-            <td>{{ reg.nascimento}} </td>   
-            <td> <a href="/editar/{{reg.id}}" class="btn btn-success">Editar</a>/
-                <a href="/deletar/{{reg.id}}" class="btn btn-danger">Apagar</a>/
-                <a href="/visualizar/{{reg.id}}" class="btn btn-primary">Ver</a>
+            <td>{% if reg.foto %}<img src="{{ reg.foto.url }}" class="rounded-circle" height="70px" width="70px">{% endif %}</td>
+            <td>{{ reg.email }}</td>
+            <td>{{ reg.telefone }}</td>
+            <td>{{ reg.nascimento }}</td>
+            <td>
+                <a href="{% url 'estudante_editar' reg.id %}" class="btn btn-success">Editar</a>/
+                <a href="{% url 'estudante_deletar' reg.id %}" class="btn btn-danger">Apagar</a>/
+                <a href="{% url 'estudante_visualizar' reg.id %}" class="btn btn-primary">Ver</a>
             </td>
         </tr>
-    {%endfor%}
+        {% endfor %}
     </table>
 </div>
 </body>
